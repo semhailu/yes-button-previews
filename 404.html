@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Yes Button</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b1a'/%3E%3Cpath d='M17 33l10 10 20-22' fill='none' stroke='%2315121c' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+/* The site is a single page. Send old-style links like /pricing or /contact?package=pro to the right section. */
+(function(){
+  var p=location.pathname.replace(/\/+$/,'').toLowerCase();
+  var known=/^\/(work|apps|pricing|how-we-work|how-it-works|audit|contact|privacy|terms|about|industries(\/(cafes-restaurants|hair-beauty|trades|tutors-coaches|local-shops))?)$/;
+  if(known.test(p)){
+    var route=p.replace(/^\//,'').replace(/\//g,'-');
+    if(route==='how-it-works')route='how-we-work';
+    location.replace('/'+location.search+'#'+route);
+  }
+})();
+</script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fcfaf7;color:#15121c;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+.o{width:84px;height:84px;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle at 35% 30%,#ffb27a,#ff7a1a 55%,#e0600f);box-shadow:0 24px 30px -18px rgba(21,18,28,.4)}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.03em;margin:0 0 10px}
+p{color:#5a5464;margin:0 0 26px;font-size:17px}
+a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:#15121c;color:#fff;text-decoration:none;font-weight:700}
+</style></head>
+<body><main><div class="o" aria-hidden="true"></div><h1>This page fell off the tree.</h1><p>The link may be old or mistyped.</p><a href="/">Go to the Yes Button homepage</a></main></body></html>
