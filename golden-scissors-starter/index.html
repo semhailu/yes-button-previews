@@ -363,6 +363,8 @@ body.t-golden #stepBarber.flash .barbgrid{animation:flash 1.4s ease}
 .tbody p{color:var(--muted);font-size:14.5px;margin:6px 0 16px}
 .tbody .pill svg{flex:none}
 .tbody .pill{margin-top:auto;justify-content:center;border:0;cursor:pointer;font-family:inherit}
+@media (max-width:560px){body.t-golden .tbody{padding:16px 12px 16px}body.t-golden .tbody .pill{padding:12px 8px!important;font-size:11.5px!important;letter-spacing:.06em!important;gap:6px;white-space:nowrap}body.t-golden .tbody .pill svg{width:14px;height:14px}}
+.row .lead:has(+ .p:empty){display:none}
 
 /* rating band */
 .rate{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--card)) 0%,var(--card) 60%);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:22px;padding:36px 40px}
@@ -1269,6 +1271,7 @@ if(C.brand&&document.body.classList.contains('t-golden')){
     more($('svcNote')||$('menu'),'services/','What each service includes →');
     more($('ticks'),'about/','Read our story →');
     if($('galleryGrid'))more($('galleryGrid'),'gallery/','See the full gallery →');
+    if(ex&&ex.nextElementSibling){const ul=ex.nextElementSibling;ul.innerHTML='';[['#services','Services'],['#team','Barbers'],[PG+'gallery/','Gallery'],[PG+'about/','About'],['#faq','FAQ'],[PG+'privacy/','Privacy']].forEach(([h,t])=>{const li=document.createElement('li'),x=document.createElement('a');x.href=h;x.textContent=t;li.append(x);ul.append(li)})}
     // keep the top nav short: 5 links
     if(nl){const want=[['#services','Services'],['#team','Barbers'],[PG+'gallery/','Gallery'],[PG+'about/','About'],['#visit','Visit']];
       nl.innerHTML='';want.forEach(([h,t])=>{const x=document.createElement('a');x.href=h;x.textContent=t;nl.append(x)})}
