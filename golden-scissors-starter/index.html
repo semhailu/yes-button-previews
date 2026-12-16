@@ -1269,6 +1269,9 @@ if(C.brand&&document.body.classList.contains('t-golden')){
     more($('svcNote')||$('menu'),'services/','What each service includes →');
     more($('ticks'),'about/','Read our story →');
     if($('galleryGrid'))more($('galleryGrid'),'gallery/','See the full gallery →');
+    // keep the top nav short: 5 links
+    if(nl){const want=[['#services','Services'],['#team','Barbers'],[PG+'gallery/','Gallery'],[PG+'about/','About'],['#visit','Visit']];
+      nl.innerHTML='';want.forEach(([h,t])=>{const x=document.createElement('a');x.href=h;x.textContent=t;nl.append(x)})}
     if($('bkPrivacy')){const a=mk('privacy/','Privacy');a.style.borderBottom='1px solid var(--muted)';$('bkPrivacy').append(' ',a,'.')}}
   // preselect from the extra pages: ?service=skin-taper-fades / ?barber=bilal
   {const sl=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -1299,7 +1302,7 @@ body.starter section{padding-top:48px!important;padding-bottom:48px!important}
 <script>(function(){document.body.classList.add('starter');
 ['gallery','about','reviews','ritual','rating','team','faq'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
 document.querySelectorAll('.strip,.orn,.gk').forEach(function(e){e.remove()});
-var n=document.querySelectorAll('nav a[href^="#"]');n.forEach(function(a){var h=a.getAttribute('href');if(!document.querySelector(h))a.remove()});
+document.querySelectorAll('.navlinks a[href="#services"]').forEach(function(x){x.textContent='Services'});var n=document.querySelectorAll('nav a[href^="#"]');n.forEach(function(a){var h=a.getAttribute('href');if(!document.querySelector(h))a.remove()});
 })();</script>
 </body>
 </html>
