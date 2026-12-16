@@ -801,7 +801,7 @@ const C=TYPES[type];
 if(window.__STARTER){
   ['booking','bookingApi','barbers','barberPhotos','barberInfo','barberPos','team','faq','ratingBand','richFooter','heroTrust','brand','seo','pages'].forEach(k=>delete C[k]);
   C.cta='Book on WhatsApp';C.ctaMode='wa';
-  C.photos=(C.photos||[]).slice(0,5);
+  C.photos=(C.photos||[]).slice(0,1);
 }
 const D=C.defaults||{};
 const name=(q.get('name')||C.name).trim();
@@ -1289,5 +1289,17 @@ if(C.brand&&document.body.classList.contains('t-golden')){
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
 document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
 </script>
+<style>
+body.starter .hero{min-height:0!important}
+@media (max-width:820px){body.starter .hero .actions{display:grid!important;grid-template-columns:1fr!important;gap:10px}body.starter .hero .actions .pill{justify-content:center}}
+body.starter .hero .bg,body.starter .hero img{max-height:46vh}
+body.starter #services .wrap>p,body.starter .strip,body.starter .orn{display:none!important}
+body.starter section{padding-top:48px!important;padding-bottom:48px!important}
+</style>
+<script>(function(){document.body.classList.add('starter');
+['gallery','about','reviews','ritual','rating','team','faq'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
+document.querySelectorAll('.strip,.orn,.gk').forEach(function(e){e.remove()});
+var n=document.querySelectorAll('nav a[href^="#"]');n.forEach(function(a){var h=a.getAttribute('href');if(!document.querySelector(h))a.remove()});
+})();</script>
 </body>
 </html>
