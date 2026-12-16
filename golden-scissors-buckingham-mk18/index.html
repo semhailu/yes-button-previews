@@ -1178,8 +1178,9 @@ if(C.brand&&document.body.classList.contains('t-golden')){
   [['Rated',C.rating?C.rating[0]+' on Google':''],['Walk in','No appointment needed'],['Find us',street.split(',')[0]],['Your barbers',(C.barbers||[]).join(' & ')]].forEach(f=>{if(!f[1])return;const d=document.createElement('div');const s=document.createElement('small');s.textContent=f[0];const b=document.createElement('b');b.textContent=f[1];d.append(s,b);facts.append(d)});
   hw.append(facts);
   if(C.hoursNote&&preview&&$('hours')){const p=document.createElement('p');p.className='note';p.textContent=C.hoursNote;$('hours').after(p)}
-  if(C.facebook){const by=document.querySelector('footer .by')||document.querySelector('footer');const a=document.createElement('a');a.href=C.facebook;a.target='_blank';a.rel='noopener';a.textContent='Facebook';a.style.borderBottom='1px solid var(--muted)';
-    const sep=document.createTextNode(' \u00b7 ');const ref=by.querySelector('a');if(ref){ref.before(a,sep)}else by.append(sep,a)}
+  if(C.facebook){const a=document.createElement('a');a.href=C.facebook;a.target='_blank';a.rel='noopener';a.textContent='Facebook';a.style.borderBottom='1px solid var(--muted)';
+    const rv=[...document.querySelectorAll('footer a')].filter(x=>x.href===revLink).pop();
+    if(rv){rv.after(document.createTextNode(' \u00b7 '),a)}else{const f=document.querySelector('footer .wrap')||document.querySelector('footer');f.append(a)}}
   // greek key dividers instead of stars
   document.querySelectorAll('.orn').forEach(o=>{const nx=o.nextElementSibling;if(nx&&nx.id==='ritual')o.remove();else o.innerHTML=GK(1040)});
   const strip=document.querySelector('.strip');if(strip)strip.remove();
