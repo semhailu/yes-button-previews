@@ -769,6 +769,12 @@ const TYPES={
 const q=new URLSearchParams(location.search);
 const type=TYPES[q.get('type')]?q.get('type'):'golden';
 const C=TYPES[type];
+// Free starter page: same data, extras switched off
+if(window.__STARTER){
+  ['booking','bookingApi','barbers','barberPhotos','barberInfo','barberPos','team','faq','ratingBand','richFooter','heroTrust','brand','seo'].forEach(k=>delete C[k]);
+  C.cta='Book on WhatsApp';C.ctaMode='wa';
+  C.photos=(C.photos||[]).slice(0,5);
+}
 const D=C.defaults||{};
 const name=(q.get('name')||C.name).trim();
 const area=(q.get('area')||D.area||'').trim();
